@@ -12,15 +12,13 @@ loadLessons();
 //     console.log(lessons);
 //  }
 
-const loadLevelWord =(id)=>{
-  
-  const url = `https://openapi.programming-hero.com/api/level/${id}`
-    // console.log(url);
-    fetch(url)
+const loadLevelWord = (id) => {
+  const url = `https://openapi.programming-hero.com/api/level/${id}`;
+  // console.log(url);
+  fetch(url)
     .then((res) => res.json())
-    .then((data)=> displayLevelWord(data.data))
-}
-
+    .then((data) => displayLevelWord(data.data));
+};
 
 // "id": 61,
 // "level": 5,
@@ -28,21 +26,37 @@ const loadLevelWord =(id)=>{
 // "meaning": "প্রাচীন",
 // "": "এনশিয়েন্ট"
 
-
-
-
-const displayLevelWord =(words)=>{
-   
+const displayLevelWord = (words) => {
   const wordContainer = document.getElementById("word-container");
   wordContainer.innerHTML = "";
-  words.forEach(word=>{
-     
+   
+  if(words.length == 0){
+      wordContainer.innerHTML = `
+      <div class="text-center col-span-full font-bangla rounded-xl py-10 space-y-6">
+      <img class="mx-auto" src="./assets/alert-error.png" >
+      <p class="text-xl font-medium text-gray-500">
+       
+       এই
+        Lesson  এ
+         কোন
+         Vocabulary যুক্ত
+         করা হয়নি !  
+      </p>
+      <h2 class="font-bold text-4xl ">নেক্সট Lesson এ যান
+      </h2>
+    </div> 
+      `;
+      return;
+  }
+
+
+  words.forEach((word) => {
     const card = document.createElement("div");
     card.innerHTML = `
       <div class="bg-white rounded-xl shadow-sm text-center py-15 px-5 space-y-4">
-        <h2 class="font-bold text-2xl">${word.word}</h2>
+        <h2 class="font-bold text-2xl">${word.word ? word.word : "শব্দ পাওয়া যায়নি"}</h2>
         <p class=" font-semibold">Meaning/Pronounciation</p>
-        <div class="font-2xl font-medium font-bangla">  ${word.meaning} / ${word.pronunciation}
+        <div class="font-2xl font-medium font-bangla">  ${word.meaning ? word.meaning : "শব্দ পাওয়া যায়নি"} / ${word.pronunciation ? word.pronunciation : "শব্দ পাওয়া যায়নি"}
 
         </div>
         <div class="flex justify-between items-center">
@@ -57,10 +71,8 @@ const displayLevelWord =(words)=>{
     
     `;
     wordContainer.append(card);
-
-  })
-
-}
+  });
+};
 
 const displayLesson = (lessons) => {
   //  4 step
